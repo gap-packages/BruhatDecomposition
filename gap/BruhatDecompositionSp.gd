@@ -120,7 +120,7 @@ DeclareGlobalFunction( "UnitriangularDecompositionSpEvenChar" );
 #! will lead to a monomial matrix tmpvalue
 #! and <M>tmpvalue^{-1} \cdot diag = mat</M> (i.e. diag = tmpvalue*mat ).
 #! Furthermore we will return list slp of instructions which will
-#! (when evaluated at the LGO standard-generators) yields diag.
+#! (when evaluated at the LGO standard-generators) yield diag.
 DeclareGlobalFunction( "MonomialSLPSp" );
 
 

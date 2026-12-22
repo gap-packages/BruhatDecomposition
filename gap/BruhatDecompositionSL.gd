@@ -35,15 +35,15 @@
 #!         - <M>w</M> is monomial matrix <M>\smallskip</M>
 #!
 #!    In this algorithm we want to compute the Bruhat-Decomposition of <M>g</M>
-#!    and give <M>g</M> (respectively <M>u_1,w</M> and <M>u_2</M>) as word in the so called
+#!    and give <M>g</M> (respectively <M>u_1,w</M> and <M>u_2</M>) as a word in the so called
 #!    "LGO standard generators" (REF TODO). <M>\smallskip</M>
 #!
 #!    1) While computing <M>u_1</M> (resp <M>u_2</M>) with some kind of Gauß-Algorithm,
-#!    we express the matrices as product of so called transvections
+#!    we express the matrices as products of so called transvections
 #!    - For <M>1 \leq j &lt; i \leq d</M>: <M>t_{i,j}(\alpha)</M> is the matrix T with
-#!        1-entries on diagonal, <M>T_{i,j} = \alpha</M>, 0 elsewhere <M>\newline</M>
+#!        1-entries on the diagonal, <M>T_{i,j} = \alpha</M>, 0 elsewhere <M>\newline</M>
 #!    Each <M>t_{i,j}(\alpha)</M> can be computed from <M>t_{2,1}(\alpha)</M> via recursion,
-#!    where we have to distinguish the odd and even dimensons (p12 Lemma 4.2).
+#!    where we have to distinguish the odd and even dimensions (p12 Lemma 4.2).
 #!    This again can be expressed as a product of <M>t_{2,1}(\omega^\ell)</M>
 #!    (where omega is a primitive element and <M>0 \leq \ell &lt; f</M>).
 #!    The transvections as words in the standard generators are described in
@@ -56,13 +56,13 @@
 #!    further described in (PART I b) and (PART III) ) <M>\smallskip</M>
 #!
 #!    3) The last step is the decomposition of the diagonal Matrix in 2)
-#!    as word in the standard generators. <M>\smallskip</M>
+#!    as a word in the standard generators. <M>\smallskip</M>
 #!
-#!    We won't do this matrix multiplications directly, but write them
+#!    We won't do these matrix multiplications directly, but write them
 #!    in a list to evaluate in a StraightLineProgram. (Section 2)
 #!    Although described differently in the paper, we sometimes will allow
 #!    instructions to multiply more than two elements (eg during conjugating).
-#!    This doesn't affect the optimality of an slp much, but higly increases
+#!    This doesn't affect the optimality of an slp much, but highly increases
 #!    the readability of our implementation. <M>\smallskip</M>
 ######################################
 #! @Section Implemented Subfunctions (Part I)
@@ -71,14 +71,14 @@
 #!    Later we will need some additional functions. Why they are needed and where they are needed is described here. <P/>
 #!
 #!    <List>
-#!    <Item> <C>MakeSLP()</C>: After the <C>BruhatDecompositionSL()</C> we get a list of instructions to calculate the matrices we want using the LGO standard generators. <C>MakeSLP()</C> is used to get a SLP out of these instructions.</Item>
+#!    <Item> <C>MakeSLP()</C>: After the <C>BruhatDecompositionSL()</C> we get a list of instructions to calculate the matrices we want using the LGO standard generators. <C>MakeSLP()</C> is used to get an SLP out of these instructions.</Item>
 #!    <Item> <C>CoefficientsPrimitiveElement()</C>: It expresses an element w in a field fld as a linear combination of a Primitive Element. This is important for the transvections. (TODO Add Reference!) </Item>
 #!    <Item> <C>LGOStandardGensSL()</C>: This function computes the standard generators of SL
 #!                    as given by C. R. Leedham-Green and E. A. O'Brien in
 #!                    "Constructive Recognition of Classical Groups  in odd characteristic".
 #!                    (TODO Add Reference!) <P/>
 #!                    </Item>
-#!    <Item> <C>HighestSlotOfSLP()</C>: The following function determines the highest slot of a  SLP constructed from the list slp will write in. This is important to glue SLPs together. </Item>
+#!    <Item> <C>HighestSlotOfSLP()</C>: The following function determines the highest slot of an  SLP constructed from the list slp will write in. This is important to glue SLPs together. </Item>
 #!
 #!    <Item> <C>MatToWreathProd()</C> and <C>WreathProdToMat()</C>:
 #!        In <C>PermSLP()</C> [<Ref Sect="PermSLP"/>] we want to transform the monomial matrix <M>w</M> given by
@@ -86,14 +86,14 @@
 #!        (The exact procedure is described in <C>PermSLP()</C> [<Ref Sect="PermSLP"/>])<P/>
 #!        Since multiplying the LGO standard-generators <M>s,v</M> and <M>x</M> not only involves
 #!        permutations but we also have to consider which non-zero entries are <M>+1</M> and
-#!        which <M>-1</M>, we want to associate this matrices with permutations on <M>2d</M> points. (cf. Wreath-Product)<P/>
+#!        which <M>-1</M>, we want to associate these matrices with permutations on <M>2d</M> points. (cf. Wreath-Product)<P/>
 #!
 #!        <M>[s,v,x] \to Sym(2d), M \to </M> <C>Mwr</C> where
 #!        <M>i^{Mwr} =  j</M>  and <M>(i+d)^{Mwr}= j+d</M> if <M> M_{i,j} = 1</M> and
 #!        <M>i^{Mwr} = j+d</M> and <M>(i+d)^{Mwr}=  j</M>  if <M>M_{i,j} = -1</M>
 #!        for <M>1 \leq i \leq d</M>.<P/>
 #!
-#!        Due to their relation to wreath-products, we will call denote the image
+#!        Due to their relation to wreath-products, we will denote the image
 #!        of a matrix <C>M</C><M> \in [s,v,x] </M> by <C>Mwr</C>. <P/>
 #!
 #!        In fact the association from <C>MatToWreathProd()</C> [<Ref Sect="MatToWreathProd"/>] is an isomorphism and we can associate to each
@@ -103,19 +103,19 @@
 #!        <M>M_{i,j} = -1</M> if <M>i^{Mwr} = j+d</M>
 #!    </Item>
 #!
-#!    <Item> <C>AEM()</C>: Write instructions for Ancient Egyptian Multiplication in slp. At several occasions we will need to compute a high power of some value saved in a memory slot.</Item>
+#!    <Item> <C>AEM()</C>: Write instructions for Ancient Egyptian Multiplication in slp. On several occasions we will need to compute a high power of some value saved in a memory slot.</Item>
 #!
-#!    <Item> <C>TestIfMonomial()</C>: Tests if a given matrix M is monomial matrix. We use it to decide whether we are already finished in <C>UnipotentDecomposition()</C>.</Item>
+#!    <Item> <C>TestIfMonomial()</C>: Tests if a given matrix M is a monomial matrix. We use it to decide whether we are already finished in <C>UnipotentDecomposition()</C>.</Item>
 #!
 #!    </List>
 #!
-#!    For some functions also exist a NC version. See [<Ref Sect="Section_LabelNCVersionSL"/>].
+#!    For some functions there also exists an NC version. See [<Ref Sect="Section_LabelNCVersionSL"/>].
 #!
 #!
 #! @Section UnipotentDecomposition (Part II - a)
 #! @SectionLabel LabelUnipotentDecomposition2a
 #!
-#!    In this section is the <C>UnipotentDecomposition()</C> described. This method is used to compute the
+#!    In this section the <C>UnipotentDecomposition()</C> is described. This method is used to compute the
 #!    Unitriangular decomposition of the matrix <M>g</M>. [<Ref Sect="UnipotentDecomposition"/>] <P/>
 #!
 #!    For this we use five local functions in the <C>UnipotentDecomposition()</C>. They are
@@ -141,7 +141,7 @@
 #! @Section UnipotentDecomposition saving Transvections (Part II - b)
 #! @SectionLabel LabelUnipotentDecomposition2b
 #!
-#!    In this section is the <C>UnipotentDecompositionWithTi()</C> described.
+#!    In this section the <C>UnipotentDecompositionWithTi()</C> is described.
 #!    This method is used to compute the
 #!    Unitriangular decomposition of the matrix <M>g</M>. [<Ref Sect="UnipotentDecompositionWithTi"/>] <P/>
 #!
@@ -181,13 +181,13 @@
 #!        <Item> <C>DiagonalDecomposition()</C>: Writes a list of instructions which evaluated on LGO standard-generators yield the diagonal matrix of the input. [<Ref Sect="DiagonalDecomposition"/>]</Item>
 #!    </List>
 #!
-#!    To these three functions is also a NC version implemented. See [<Ref Sect="Section_LabelNCVersionSL"/>].
+#!    For these three functions there is also an NC version implemented. See [<Ref Sect="Section_LabelNCVersionSL"/>].
 #!
 #!
 #! @Section Main Function (Part IV)
 #! @SectionLabel LabelMainFunctionSL
 #!
-#!    In <C>BruhatDecompositionSL()</C> [<Ref Sect="BruhatDecompositionSL"/>] we put everything together. We use the three functions <C>UnipotentDecomposition()</C> [<Ref Sect="UnipotentDecomposition"/>], <C>PermSLP()</C> [<Ref Sect="PermSLP"/>] and <C>DiagonalDecomposition()</C> [<Ref Sect="DiagonalDecomposition"/>] to compute matrices with <M>u_1^{-1} \cdot p_{sign} \cdot diag \cdot u_2^{-1} = g</M> and a SLP <C>pgr</C> that computes these matrices with the LGO standard generators.<P/>
+#!    In <C>BruhatDecompositionSL()</C> [<Ref Sect="BruhatDecompositionSL"/>] we put everything together. We use the three functions <C>UnipotentDecomposition()</C> [<Ref Sect="UnipotentDecomposition"/>], <C>PermSLP()</C> [<Ref Sect="PermSLP"/>] and <C>DiagonalDecomposition()</C> [<Ref Sect="DiagonalDecomposition"/>] to compute matrices with <M>u_1^{-1} \cdot p_{sign} \cdot diag \cdot u_2^{-1} = g</M> and an SLP <C>pgr</C> that computes these matrices with the LGO standard generators.<P/>
 #!
 #!    Here is an exampel:
 #!<Log>
@@ -200,7 +200,7 @@
 #!
 #!    <C>BruhatDecompositionSLWithTi()</C> [<Ref Sect="BruhatDecompositionSLWithTi"/>] works like <C>BruhatDecompositionSL()</C> [<Ref Sect="BruhatDecompositionSL"/>] but uses <C>UnipotentDecompositionWithTi()</C> [<Ref Sect="UnipotentDecompositionWithTi"/>] instead of <C>UnipotentDecomposition()</C> [<Ref Sect="UnipotentDecomposition"/>]. <P/>
 #!
-#!    You can use it in the same way like <C>BruhatDecompositionSL()</C>:
+#!    You can use it in the same way as <C>BruhatDecompositionSL()</C>:
 #!<Log>
 #!gap> mat := [ [ Z(5)^2, Z(5)^0, Z(5)^2 ],
 #!>             [ Z(5)^3, 0*Z(5), 0*Z(5) ],
@@ -209,17 +209,17 @@
 #!gap> result := ResultOfStraightLineProgram(L[1], LGOStandardGensSL(3,5));
 #!</Log>
 #!
-#!    To both functions is also a NC version implemented. See [<Ref Sect="Section_LabelNCVersionSL"/>].
+#!    For both functions there is also an NC version implemented. See [<Ref Sect="Section_LabelNCVersionSL"/>].
 #!
 #!
 #! @Section NC Version
 #! @SectionLabel LabelNCVersionSL
 #!
-#!    Here is the NC version of the Bruhat Decomposition described.
-#!    In all implemented functions are all used functions replaced through their NC version (if one exists).
-#!    Moreover are all checks from functions of MyBruhatDecomposition removed.<P/>
+#!    Here the NC version of the Bruhat Decomposition is described.
+#!    In all implemented functions all used functions are replaced by their NC version (if one exists).
+#!    Moreover all checks from functions of MyBruhatDecomposition are removed.<P/>
 #!
-#!    These functions has been modified by this actions and got a NC Version:
+#!    These functions have been modified by these actions and got an NC Version:
 #! <List>
 #!            <Item><C>MakeSLP()</C>[<Ref Sect="MakeSLP"/>] <M>\to</M> <C>MakeSLPNC()</C>[<Ref Sect="MakeSLPNC"/>] (uses the NC version of <C>StraightLineProgram</C>)</Item>
 #!            <Item><C>MatToWreathProd()</C> [<Ref Sect="MatToWreathProd"/>] <M>\to</M> <C>MatToWreathProdNC()</C> [<Ref Sect="MatToWreathProdNC"/>] (no checks for user input)</Item>
@@ -227,7 +227,7 @@
 #!            <Item><C>UnipotentDecomposition()</C> [<Ref Sect="UnipotentDecomposition"/>] <M>\to</M> <C>UnipotentDecompositionNC()</C> [<Ref Sect="UnipotentDecompositionNC"/>] (no checks for user input)</Item>
 #!            <Item><C>UnipotentDecompositionWithTi()</C> [<Ref Sect="UnipotentDecompositionWithTi"/>] <M>\to</M> <C>UnipotentDecompositionWithTiNC()</C> [<Ref Sect="UnipotentDecompositionWithTiNC"/>] (no checks for user input)</Item>
 #!            <Item><C>PermutationMonomialMatrix()</C> [<Ref Sect="PermutationMonomialMatrix"/>] <M>\to</M> <C>PermutationMonomialMatrixNC()</C> [<Ref Sect="PermutationMonomialMatrixNC"/>] (no checks for user input)</Item>
-#!            <Item><C>PermSLP()</C> [<Ref Sect="PermSLP"/>] <M>\to</M> <C>PermSLPNC()</C> [<Ref Sect="PermSLPNC"/>] (no checks for unser input and uses <C>PermutationMonomialMatrixNC()</C>)</Item>
+#!            <Item><C>PermSLP()</C> [<Ref Sect="PermSLP"/>] <M>\to</M> <C>PermSLPNC()</C> [<Ref Sect="PermSLPNC"/>] (no checks for user input and uses <C>PermutationMonomialMatrixNC()</C>)</Item>
 #!            <Item><C>DiagonalDecomposition()</C> [<Ref Sect="DiagonalDecomposition"/>] <M>\to</M> <C>DiagonalDecompositionNC()</C> [<Ref Sect="DiagonalDecompositionNC"/>] (no checks for user input)</Item>
 #!            <Item><C>BruhatDecompositionSL()</C> [<Ref Sect="BruhatDecompositionSL"/>] <M>\to</M> <C>BruhatDecompositionSLNC()</C> [<Ref Sect="BruhatDecompositionSLNC"/>] (uses <C>UnipotentDecompositionNC()</C>, <C>PermSLPNC()</C> and <C>DiagonalDecompositionNC</C>)</Item>
 #!            <Item><C>BruhatDecompositionSLWithTi()</C> [<Ref Sect="BruhatDecompositionSLWithTi"/>] <M>\to</M> <C>BruhatDecompositionSLWithTiNC()</C> [<Ref Sect="BruhatDecompositionSLWithTiNC"/>] (uses <C>UnipotentDecompositionWithTiNC()</C>, <C>PermSLPNC()</C> and <C>DiagonalDecompositionNC()</C>)</Item>
@@ -281,7 +281,7 @@
 #! (see Unipotent-, Diagonal-, BruhatDecompositionSL and PermSLP)
 #! start with [1,1],[2,1],.. [5,1]. However this represents the LGO standard-
 #! generators and is the input of our straight-line program.
-#! Defining and SLP we thus have to exclude this instructions from our list.
+#! Defining an SLP we thus have to exclude these instructions from our list.
 DeclareGlobalFunction( "MakeSLP" );
 #! @Arguments slp genlen
 DeclareGlobalFunction( "MakeSLPNC" );
@@ -311,11 +311,11 @@ DeclareGlobalFunction( "CoefficientsPrimitiveElement" );
 #! @Returns stdgens (the LGO standard-generators of SL<M>(d,q)</M>)
 #! @Description
 #! <M>d</M>: the dimension of our matrix, <M>\newline</M>
-#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>F_q</M> ist the field wherever the matrices are defined <M>\newline</M>
+#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>F_q</M> is the field where the matrices are defined <M>\newline</M>
 #! This function computes the standard generators of SL
 #! as given by C. R. Leedham-Green and E. A. O'Brien in
 #! "Constructive Recognition of Classical Groups in odd characteristic"
-#! (This matrices can also be found in the paper ch 3.1 ps 6-7)
+#! (These matrices can also be found in the paper ch 3.1 ps 6-7)
 DeclareGlobalFunction( "LGOStandardGensSL" );
 #! @EndGroup
 
@@ -339,7 +339,7 @@ DeclareGlobalFunction( "LGOStandardGensSL" );
 #! @Returns highest slot (The number of slots this SLP will need if evaluated)
 #! @Description
 #! slp: A list of instructions satisfying the properties for an SLP <M>\newline</M>
-#! The following function determines the highest slot a SLP
+#! The following function determines the highest slot an SLP
 #! constructed from the list slp will write in.
 DeclareGlobalFunction( "HighestSlotOfSLP" );
 
@@ -359,13 +359,13 @@ DeclareGlobalFunction( "HighestSlotOfSLP" );
 #!    (The exact procedure is described in PermSLP)
 #! Since multiplying the LGO standard-generators <M>s,v</M> and <M>x</M> not only involves
 #! permutations but we also have to consider which non-zero entries are +1 and
-#! which -1, we want to associate this matrices with permutations on <M>2d</M> points.
+#! which -1, we want to associate these matrices with permutations on <M>2d</M> points.
 #! (cf Wreath-Product)
 #! <M> \langle s,v,x \rangle \rightarrow</M> Sym<M>(2d), M \rightarrow Mwr</M> where
 #! <M>i^{Mwr} =  j </M> and <M>(i+d)^{Mwr}= j+d</M> if <M>M_{i,j} = 1</M>        and
 #! <M>i^{Mwr} = j+d</M> and <M>(i+d)^{Mwr}=  j</M>  if <M>M_{i,j} = -1</M>
 #! for <M>1\leq i\leq d</M>
-#! Due to their relation to wreath-products, we will call denote the image
+#! Due to their relation to wreath-products, we will denote the image
 #! of a matrix <M>M \in \langle s,v,x \rangle </M> by Mwr
 DeclareGlobalFunction( "MatToWreathProd" );
 #! @Arguments M
@@ -377,8 +377,8 @@ DeclareGlobalFunction( "MatToWreathProdNC" );
 #! @Returns res (The Matrix M satisfying the below properties)
 #! @Description
 #! perm: A permutation in Sym(<M>2d</M>) sth. <M>{{i,i+d}}_1: 1 \leq i \leq d </M> are blocks, <M>\newline</M>
-#! dim: The dimension of the matrix we want perm send to, <M>\newline</M>
-#! fld: The field wherever the matrix is defined. <M>\newline</M>
+#! dim: The dimension of the matrix we want perm sent to, <M>\newline</M>
+#! fld: The field where the matrix is defined. <M>\newline</M>
 #! In fact the association above is an isomorphism and we can associate to each
 #! permutation we compute during PermSLP a unique monomial matrix whose non-zero
 #! entries are +1 or -1.
@@ -396,11 +396,11 @@ DeclareGlobalFunction( "WreathProdToMat" );
 #! @Returns instr (Lines of an SLP that will (when evaluated) take the value b saved in spos and write b^k in respos)
 #! @Description
 #! AEM (Ancient Egyptian Multiplication) <M>\newline</M>
-#! spos: The memory slot, where a value b is saved in, <M>\newline</M>
-#! respos: The memory slot we want the exponentation to be written in, <M>\newline</M>
+#! spos: The memory slot, where a value b is saved, <M>\newline</M>
+#! respos: The memory slot we want the exponentiation to be written in, <M>\newline</M>
 #! tmppos: A memory slot for temporary results, <M>\newline</M>
 #! k: An integer <M>\newline</M>
-#! At several occasions we will need to compute a high power of some value
+#! On several occasions we will need to compute a high power of some value
 #! saved in a memory slot. For this purpose there is a variation of AEM
 #! implemented below.
 #! Remarks:     tmpos and respos must differ.
@@ -419,7 +419,7 @@ DeclareGlobalFunction( "AEM" );
 #! @Description
 #! <M>M</M>: A Matrix <M>\newline</M>
 #! Tests if a given matrix <M>M</M> is a monomial matrix.
-#! There is function in GAP, however it does not seem to work for SL<M>(d,q)</M>.
+#! There is a function in GAP, however it does not seem to work for SL<M>(d,q)</M>.
 DeclareGlobalFunction( "TestIfMonomial" );
 #! @Arguments M
 DeclareGlobalFunction( "TestIfMonomialNC" );
@@ -436,7 +436,7 @@ DeclareGlobalFunction( "TestIfMonomialNC" );
 #####
 
 #! @Arguments stdgens omega slp pos
-#! @Returns slp: The list of instruction with additional instructions writing <M>t_{2,1}(\omega^\ell)</M> in Slot pos[l+1] <M>0 \leq \ell \leq f-1</M>.
+#! @Returns slp: The list of instructions with additional instructions writing <M>t_{2,1}(\omega^\ell)</M> in Slot pos[l+1] <M>0 \leq \ell \leq f-1</M>.
 #! @Description
 #! stdgens: The LGO standard-generators of SL<M>(d,q)</M> <M>\newline</M>
 #! omega: A primitive element of GF(<M>q</M>) <M>\newline</M>
@@ -519,7 +519,7 @@ DeclareGlobalFunction( "PermutationMonomialMatrixNC" );
 
 #! @BeginGroup PermSLPGroup
 #! @Arguments stdgens mat slp
-#! @Returns slp (A list of instructions to evaluate p_sign if slp was Input then this instructions are added to slp), p_sign (The signed permutation matrix), mat (The diagonal matrix diag)
+#! @Returns slp (A list of instructions to evaluate p_sign if slp was Input then these instructions are added to slp), p_sign (The signed permutation matrix), mat (The diagonal matrix diag)
 #! @Description
 #! stdgens: The LGO standard-generators <M>\newline</M>
 #! mat: A monomial matrix (ie <M>w</M>) <M>\newline</M>
@@ -551,7 +551,7 @@ DeclareGlobalFunction( "PermSLPNC" );
 
 #! @BeginGroup DiagonalDecompositionGroup
 #! @Arguments stdgens diag slp
-#! @Returns slp (A list of instructions to evaluate diag if slp was Input then this instructions are added to slp), hres (The the identity matrix)
+#! @Returns slp (A list of instructions to evaluate diag if slp was Input then these instructions are added to slp), hres (The identity matrix)
 #! @Description
 #! stdgens: The LGO standard-generators <M>\newline</M>
 #! diag: A diagonal matrix (eg diag) <M>\newline</M>

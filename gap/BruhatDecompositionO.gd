@@ -45,7 +45,7 @@
 #! @Returns stdgens (the LGO standard-generators of SO<M>(e,d,q)</M>)
 #! @Description
 #! <M>d</M>: the dimension of our matrices, <M>\newline</M>
-#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>\mathbb{F}_q</M> ist the field wherever the matrices are defined. <M>q</M> has to be odd <M>\newline</M>
+#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>\mathbb{F}_q</M> is the field where the matrices are defined. <M>q</M> has to be odd <M>\newline</M>
 #! <M>e</M>: 1 for plus type, 0 for zero type, -1 for minus type
 #! This function computes the standard generators of SO
 #! as given by C. R. Leedham-Green and E. A. O'Brien in
@@ -68,7 +68,7 @@ DeclareGlobalFunction( "__LGOStandardGensSOMinus" );
 #! @Returns stdgens (the LGO standard-generators of <M>\Omega(e,d,q)</M>)
 #! @Description
 #! <M>d</M>: the dimension of our matrices, <M>\newline</M>
-#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>\mathbb{F}_q</M> ist the field wherever the matrices are defined. <M>\newline</M>
+#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>\mathbb{F}_q</M> is the field where the matrices are defined. <M>\newline</M>
 #! <M>e</M>: 1 for plus type, 0 for zero type, -1 for minus type
 #! This function computes the standard generators of <M>\Omega</M>
 #! as given by C. R. Leedham-Green and E. A. O'Brien in
@@ -94,7 +94,7 @@ DeclareGlobalFunction( "__LGOStandardGensOmegaMinusEvenChar" );
 #! @Returns <M>G</M> (where <M>G =</M> SO<M>(e,d,q)</M>)
 #! @Description
 #! <M>d</M>: the dimension of our matrices, <M>\newline</M>
-#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>\mathbb{F}_q</M> ist the field wherever the matrices are defined. <M>q</M> has to be odd <M>\newline</M>
+#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>\mathbb{F}_q</M> is the field where the matrices are defined. <M>q</M> has to be odd <M>\newline</M>
 #! <M>e</M>: 1 for plus type, 0 for zero type, -1 for minus type <M>\newline</M>
 #! This function returns the special orthogonal group of type e. The generators of the group are the LGO standard generators and the size of the group is already stored as an attribute.
 DeclareGlobalFunction( "MSO" );
@@ -158,7 +158,7 @@ DeclareGlobalFunction( "UnitriangularDecompositionSOMinus" );
 #####
 
 #! @Arguments stdgens mat slp
-#! @Returns slp (A list of instructions to evaluate tmpvalue. If slp is also given as input then this instructions are added to slp), [tmpvalue,diag] (tmpvalue is a monomial matix such that tmpvalue*mat = diag where diag is a diagonal matrix)
+#! @Returns slp (A list of instructions to evaluate tmpvalue. If slp is also given as input then these instructions are added to slp), [tmpvalue,diag] (tmpvalue is a monomial matrix such that tmpvalue*mat = diag where diag is a diagonal matrix)
 #! @Description
 #! stdgens: The LGO standard-generators of SO<M>^+(d,q)</M> <M>\newline</M>
 #! mat: A monomial matrix (ie <M>w</M>) in SO<M>^+(d,q)</M> <M>\newline</M>
@@ -168,7 +168,7 @@ DeclareGlobalFunction( "UnitriangularDecompositionSOMinus" );
 #! will lead to a monomial matrix tmpvalue
 #! and <M>tmpvalue^{-1} \cdot diag = mat</M> (i.e. diag = tmpvalue*mat ).
 #! Furthermore we will return list slp of instructions which will
-#! (when evaluated at the LGO standard-generators) yields diag.
+#! (when evaluated at the LGO standard-generators) yield diag.
 DeclareGlobalFunction( "MonomialSLPSOPlus" );
 
 
@@ -223,7 +223,7 @@ DeclareGlobalFunction( "MonomialSLPSOMinus" );
 #! perm: A list of cycles <M>\newline</M>
 #! j: A natural number <M>\newline</M>
 #! This is a help function for <C>MonomialSLPSOPlus</C>.
-#! Checks whether there is a cycle <M>c</M> in perm such that <M>j^c \neq j</M>. If there is such an cycle, the cycle is returned. Otherwise the identity permutation is returned.
+#! Checks whether there is a cycle <M>c</M> in perm such that <M>j^c \neq j</M>. If there is such a cycle, the cycle is returned. Otherwise the identity permutation is returned.
 DeclareGlobalFunction( "FindCorrectCycel" );
 
 
@@ -236,8 +236,8 @@ DeclareGlobalFunction( "FindCorrectCycel" );
 #! @Arguments op np l n
 #! @Returns true or false
 #! @Description
-#! <M>op</M>: A list of cycle <M>\newline</M>
-#! <M>np</M>: A list of cycle <M>\newline</M>
+#! <M>op</M>: A list of cycles <M>\newline</M>
+#! <M>np</M>: A list of cycles <M>\newline</M>
 #! <M>l</M>: A list of natural numbers <M>\newline</M>
 #! <M>n</M>: A natural number <M>\newline</M>
 #! This is a help function for <C>MonomialSLPSOPlus</C>. This function checks whether the new permutation <M>np</M> destroys an already considered element of <M>op</M>. The already considered elements are stored in <M>l</M>.
@@ -253,8 +253,8 @@ DeclareGlobalFunction( "TestPermutationProd" );
 #! @Arguments op np tn l n
 #! @Returns true or false
 #! @Description
-#! <M>op</M>: A list of cycle <M>\newline</M>
-#! <M>np</M>: A list of cycle <M>\newline</M>
+#! <M>op</M>: A list of cycles <M>\newline</M>
+#! <M>np</M>: A list of cycles <M>\newline</M>
 #! <M>tn</M>: A natural number <M>\newline</M>
 #! <M>l</M>: A list of natural numbers <M>\newline</M>
 #! <M>n</M>: A natural number <M>\newline</M>
@@ -285,7 +285,7 @@ DeclareGlobalFunction( "MonomialMatrixToEasyForm" );
 #! @Arguments tupel n fld
 #! @Returns <M>M</M> (A monomial matrix)
 #! @Description
-#! <M>tupel</M>: A 2-tupel as in <C>MonomialMatrixToEasyForm</C> <M>\newline</M>
+#! <M>tupel</M>: A 2-tuple as in <C>MonomialMatrixToEasyForm</C> <M>\newline</M>
 #! <M>n</M>: A natural number <M>\newline</M>
 #! <M>fld</M>: A finite field <M>\newline</M>
 #! This is a help function for <C>MonomialSLPSOPlus</C> and <C>MonomialSLPSOCircle</C>. This function computes a monomial matrix <M>M</M> of size <M>n</M> over <M>fld</M> such that <C>MonomialMatrixToEasyForm</C><M>(M) = tupel </M>.
@@ -301,9 +301,9 @@ DeclareGlobalFunction( "EasyFormToMonomialMatrix" );
 #! @Arguments tupel1 tupel2
 #! @Returns [list,perm] (list is a list of the non-zero elements of each column of <M>M</M>, perm is the permutation corresponding to <M>M</M>)
 #! @Description
-#! <M>tupel1</M>: A 2-tupel as in <C>MonomialMatrixToEasyForm</C> <M>\newline</M>
-#! <M>tupel2</M>: A 2-tupel as in <C>MonomialMatrixToEasyForm</C> <M>\newline</M>
-#! This is a help function for <C>MonomialSLPSOPlus</C> and <C>MonomialSLPSOCircle</C>. Let <M>M_1</M> be a monomial matrix which corresponds to <M>tupel1</M> and <M>M_2</M> be a monomial matrix which corresponds to <M>tupel2</M>. This function computes a tupel [list,perm] such that for the corresponding monomial matrix <M>M</M> holds <M>M = M_1 \cdot M_2</M>.
+#! <M>tupel1</M>: A 2-tuple as in <C>MonomialMatrixToEasyForm</C> <M>\newline</M>
+#! <M>tupel2</M>: A 2-tuple as in <C>MonomialMatrixToEasyForm</C> <M>\newline</M>
+#! This is a help function for <C>MonomialSLPSOPlus</C> and <C>MonomialSLPSOCircle</C>. Let <M>M_1</M> be a monomial matrix which corresponds to <M>tupel1</M> and <M>M_2</M> be a monomial matrix which corresponds to <M>tupel2</M>. This function computes a tuple [list,perm] such that for the corresponding monomial matrix <M>M</M> holds <M>M = M_1 \cdot M_2</M>.
 DeclareGlobalFunction( "MultiplicationOfEasyForm" );
 
 
@@ -313,7 +313,7 @@ DeclareGlobalFunction( "MultiplicationOfEasyForm" );
 #####
 
 #! @Arguments stdgens diag slp
-#! @Returns slp (A list of instructions to evaluate diag if slp was Input then this instructions are added to slp)
+#! @Returns slp (A list of instructions to evaluate diag if slp was Input then these instructions are added to slp)
 #! @Description
 #! stdgens: The LGO standard-generators of SO<M>^+(d,q)</M> <M>\newline</M>
 #! diag: A diagonal matrix (eg diag) in SO<M>^+(d,q)</M> <M>\newline</M>
