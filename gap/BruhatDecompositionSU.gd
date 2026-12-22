@@ -44,7 +44,7 @@
 #! @Returns stdgens (the LGO standard-generators of SU<M>(d,q)</M>)
 #! @Description
 #! <M>d</M>: The dimension of our matrix. <M>\newline</M>
-#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>F_q</M> ist the field wherever the matrices are defined <M>\newline</M>
+#! <M>q</M>: A prime power <M>q = p^f</M>, where <M>F_q</M> is the field where the matrices are defined <M>\newline</M>
 #! This function computes the standard generators of SU
 #! as given by C. R. Leedham-Green and E. A. O'Brien in
 #! "Constructive Recognition of Classical Groups in odd characteristic". If q is even, <C>LGOStandardGensSUEvenChar(d,q)</C> is called automatically.
@@ -60,7 +60,7 @@ DeclareGlobalFunction( "LGOStandardGensSU" );
 #! @Returns stdgens (the LGO standard-generators of SU<M>(d,q)</M>) for q even
 #! @Description
 #! <M>d</M>: The dimension of our matrix. <M>\newline</M>
-#! <M>q</M>: A 2 power <M>q = 2^f</M>, where <M>F_q</M> ist the field wherever the matrices are defined <M>\newline</M>
+#! <M>q</M>: A 2 power <M>q = 2^f</M>, where <M>F_q</M> is the field where the matrices are defined <M>\newline</M>
 #! This function computes the standard generators of Sp
 #! as given by C. R. Leedham-Green and E. A. O'Brien in
 #! "Constructive Recognition of Classical Groups in even characteristic"
@@ -154,7 +154,7 @@ DeclareGlobalFunction( "UnitriangularDecompositionSUOddAndEvenChar" );
 #! @Description
 #! stdgens: The LGO standard-generators <M>\newline</M>
 #! g: A matrix in SU(<M>d,q</M>) <M>\newline</M>
-#! Computes the Unitriangular decomposition of the matrix <M>g</M>. Depending on q and d the correct function of <C>UnitriangularDecompositionSUEven</C>, <C>UnitriangularDecompositionSUOdd</C> and <C>UnitriangularDecompositionSUOdd</C> is choosen.
+#! Computes the Unitriangular decomposition of the matrix <M>g</M>. Depending on q and d the correct function of <C>UnitriangularDecompositionSUEven</C>, <C>UnitriangularDecompositionSUOdd</C> and <C>UnitriangularDecompositionSUOdd</C> is chosen.
 DeclareGlobalFunction( "UnitriangularDecompositionSU" );
 
 
@@ -179,7 +179,7 @@ DeclareGlobalFunction( "UnitriangularDecompositionSU" );
 #! will lead to a monomial matrix tmpvalue
 #! and <M>tmpvalue^{-1} \cdot diag = mat</M> (i.e. diag = tmpvalue*mat ).
 #! Furthermore we will return list slp of instructions which will
-#! (when evaluated at the LGO standard-generators) yields diag.
+#! (when evaluated at the LGO standard-generators) yield diag.
 DeclareGlobalFunction( "MonomialSLPSUOdd" );
 
 
@@ -199,7 +199,7 @@ DeclareGlobalFunction( "MonomialSLPSUOdd" );
 #! will lead to a monomial matrix tmpvalue
 #! and <M>tmpvalue^{-1} \cdot diag = mat</M> (i.e. diag = tmpvalue*mat ).
 #! Furthermore we will return list slp of instructions which will
-#! (when evaluated at the LGO standard-generators) yields diag.
+#! (when evaluated at the LGO standard-generators) yield diag.
 DeclareGlobalFunction( "MonomialSLPSUOddAndEvenChar" );
 
 
@@ -219,7 +219,7 @@ DeclareGlobalFunction( "MonomialSLPSUOddAndEvenChar" );
 #! will lead to a monomial matrix tmpvalue
 #! and <M>tmpvalue^{-1} \cdot diag = mat</M> (i.e. diag = tmpvalue*mat ).
 #! Furthermore we will return list slp of instructions which will
-#! (when evaluated at the LGO standard-generators) yields diag.
+#! (when evaluated at the LGO standard-generators) yield diag.
 DeclareGlobalFunction( "MonomialSLPSUEvenAndEvenChar" );
 
 
@@ -239,7 +239,7 @@ DeclareGlobalFunction( "MonomialSLPSUEvenAndEvenChar" );
 #! will lead to a monomial matrix tmpvalue
 #! and <M>tmpvalue^{-1} \cdot diag = mat</M> (i.e. diag = tmpvalue*mat ).
 #! Furthermore we will return list slp of instructions which will
-#! (when evaluated at the LGO standard-generators) yields diag.
+#! (when evaluated at the LGO standard-generators) yield diag.
 DeclareGlobalFunction( "MonomialSLPSUEven" );
 
 
@@ -253,7 +253,7 @@ DeclareGlobalFunction( "MonomialSLPSUEven" );
 #! @Description
 #! perm: A permutation <M>\newline</M>
 #! m: A natural number. If this function is called by <C>MonomialSLPSU</C> then <M>m = \frac{d}{2}</M> or <M>m = \frac{(d-1)}{2}</M> <M>\newline</M>
-#! This is a help function for <C>MonomialSLPSU</C>. This function checks whether for all cycle c of perm holds: LargestMovedPoint(c) <M>\leq</M> m or SmallestMovedPoint(c) &gt; m.
+#! This is a help function for <C>MonomialSLPSU</C>. This function checks whether for all cycles c of perm holds: LargestMovedPoint(c) <M>\leq</M> m or SmallestMovedPoint(c) &gt; m.
 #! Notice that this is the condition for the main loop of <C>MonomialSLPSU</C>.
 DeclareGlobalFunction( "CheckContinue" );
 
@@ -330,7 +330,7 @@ DeclareGlobalFunction( "DiagSLPSUOddAndEvenChar" );
 #! diag: A diagonal matrix (eg diag) in SU<M>(d,q)</M> <M>\newline</M>
 #! slp: An already existing list of instructions *optional <M>\newline</M>
 #! Writes a list of instructions which evaluated with LGO standard-generators
-#! yield the diagonal matrix of the input. Depending on q and d the correct function of <C>DiagSLPSUEven</C>, <C>DiagSLPSUEvenAndEvenChar</C> and <C>DiagSLPSUOdd</C> is choosen.
+#! yield the diagonal matrix of the input. Depending on q and d the correct function of <C>DiagSLPSUEven</C>, <C>DiagSLPSUEvenAndEvenChar</C> and <C>DiagSLPSUOdd</C> is chosen.
 DeclareGlobalFunction( "DiagSLPSU" );
 
 

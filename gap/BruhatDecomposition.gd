@@ -42,7 +42,7 @@
 #####
 
 #! @Arguments g
-#! @Returns pgr (A SLP to compute <M>u_1,u_2,p_{sign}</M> and <M>diag</M> and the matrices <M>u_1, u_2, p_{sign}</M> and <M>diag</M> itself.)
+#! @Returns pgr (An SLP to compute <M>u_1,u_2,p_{sign}</M> and <M>diag</M> and the matrices <M>u_1, u_2, p_{sign}</M> and <M>diag</M> itself.)
 #! @Description
 #! Checks whether <M>g</M> is an element of one of the classical groups with
 #! respect to the form the LGO standard generators use. If yes, the
